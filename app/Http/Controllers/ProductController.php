@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use App\Models\Category;
 
 class ProductController extends Controller
 {
@@ -48,10 +50,12 @@ class ProductController extends Controller
 
     // Menampilkan form edit
     public function edit($id)
-    {
-        $product = Product::findOrFail($id);
-        return view('produk_edit', compact('product'));
-    }
+{
+    $product = Product::findOrFail($id);
+    $categories = Category::all(); // ambil semua kategori
+
+    return view('produk_edit', compact('product', 'categories'));
+}
 
     // Mengupdate data (Update)
     public function update(Request $request, $id)

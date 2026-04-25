@@ -76,6 +76,30 @@
                 </div>
             </div>
 
+            <!-- Tambahan Kategori -->
+            <div class="space-y-2">
+                <label class="block text-sm font-bold text-gray-300 ml-1">Kategori</label>
+
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-500">
+                        <i class="fas fa-layer-group"></i>
+                    </span>
+
+                    <select name="category_id"
+                            class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-gray-800/50 border border-gray-700 text-white outline-none transition-all input-focus font-semibold appearance-none"
+                            required>
+                        <option value="">-- Pilih Kategori --</option>
+
+                        @foreach($categories as $category)
+                            <option value="{{ $category->id }}"
+                                {{ $product->category_id == $category->id ? 'selected' : '' }}>
+                                {{ $category->nama_kategori }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+
             <!-- Stok dan Harga -->
             <div class="grid grid-cols-2 gap-5">
 
